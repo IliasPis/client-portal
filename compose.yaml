@@ -1,0 +1,75 @@
+# The portal on one machine. The settings come from .env, see
+# docs/deployment.md:
+#
+#     docker compose up --build --detach
+
+x-app: &app
+    image: client-portal-app
+    build:
+        context: .
+        target: app
+    env_file: .env
+    environment:
+        DB_CONNECTION: pgsql
+        DB_HOST: postgres
+        LOG_CHANNEL: stderr
+    volumes:
+        - storage:/var/www/html/storage/app
+    restart: unless-stopped
+    depends_on:
+        migrate:
+            condition: service_completed_successfully
+
+services:
+    web:
+        image: client-portal-web
+        build:
+            context: .
+            target: web
+        # Reachable from this machine only. HTTPS ends in the server in front.
+        ports:
+            - '127.0.0.1:${APP_PORT:-8000}:80'
+        healthcheck:
+            test: ['CMD', 'wget', '--quiet', '--spider', 'http://127.0.0.1/up']
+            interval: 10s
+            retries: 6
+        restart: unless-stopped
+        depends_on:
+            - app
+
+    app:
+        <<: *app
+
+    queue:
+        <<: *app
+        command: ['php', 'artisan', 'queue:work', '--tries=3', '--max-time=3600']
+
+    scheduler:
+        <<: *app
+        command: ['php', 'artisan', 'schedule:work']
+
+    migrate:
+        <<: *app
+        command: ['php', 'artisan', 'migrate', '--force']
+        restart: 'no'
+        depends_on:
+            postgres:
+                condition: service_healthy
+
+    postgres:
+        image: postgres:17-alpine
+        environment:
+            POSTGRES_DB: ${DB_DATABASE:?Set DB_DATABASE in .env}
+            POSTGRES_USER: ${DB_USERNAME:?Set DB_USERNAME in .env}
+            POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+        volumes:
+            - database:/var/lib/postgresql/data
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready --username="$$POSTGRES_USER" --dbname="$$POSTGRES_DB"']
+            interval: 5s
+            retries: 10
+        restart: unless-stopped
+
+volumes:
+    database:
+    storage:

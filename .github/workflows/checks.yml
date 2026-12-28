@@ -1,0 +1,98 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server:
+    name: Server, PHP ${{ matrix.php }} and ${{ matrix.database }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.4', database: SQLite }
+          - { php: '8.5', database: PostgreSQL }
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: portal
+          POSTGRES_USER: portal
+          POSTGRES_PASSWORD: portal
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready --username=portal" --health-interval 2s --health-retries 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, pdo_pgsql, pdo_sqlite
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: composer validate --strict
+      - run: composer audit
+      - name: Code style
+        run: vendor/bin/pint --test
+      - name: The types of the interface match the server
+        run: php artisan portal:typescript && git diff --exit-code resources/js/generated
+      - name: Tests
+        run: vendor/bin/pest
+        env: ${{ matrix.database == 'PostgreSQL' && fromJSON('{"DB_CONNECTION":"pgsql","DB_HOST":"127.0.0.1","DB_DATABASE":"portal","DB_USERNAME":"portal","DB_PASSWORD":"portal"}') || fromJSON('{}') }}
+
+  interface:
+    name: Interface
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit
+      - run: npm run types
+      - run: npm run lint
+      - run: npm run texts
+      - run: npm run format:check
+      - run: npm run build
+
+  containers:
+    name: Containers
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Settings for this run
+        run: |
+          sed -e 's|^APP_ENV=.*|APP_ENV=production|' -e 's|^APP_DEBUG=.*|APP_DEBUG=false|' .env.example > .env
+          printf 'DB_DATABASE=portal\nDB_USERNAME=portal\nDB_PASSWORD=%s\n' "$(openssl rand -hex 16)" >> .env
+      - run: docker compose build
+      - name: Key
+        run: |
+          key="$(docker compose run --rm --no-deps -T app php artisan key:generate --show --no-ansi)"
+          sed -i "s|^APP_KEY=.*|APP_KEY=$key|" .env
+      - run: docker compose up --detach --wait --wait-timeout 90
+      - run: docker compose exec -T app php artisan db:seed --force
+      - name: The portal answers
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:8000/login | grep --quiet 'data-page'
+          curl --fail --silent --show-error --head http://127.0.0.1:8000/favicon.svg
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8000/.env)" = 404
+      - name: The backup of the documentation works
+        run: |
+          docker compose exec -T postgres sh -c 'pg_dump --username="$POSTGRES_USER" "$POSTGRES_DB"' | grep --quiet 'CREATE TABLE public.tickets'
+          docker compose cp app:/var/www/html/storage/app/private ./files
+      - if: failure()
+        run: docker compose logs --no-color

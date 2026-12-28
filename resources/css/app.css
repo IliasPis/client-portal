@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/commissioner/wght.css';
+@import './states.css';
+
+@source '../views';
+@source '../js';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans: 'Commissioner Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-highlight: var(--highlight);
+    --color-rail: var(--rail);
+    --color-rail-foreground: var(--rail-foreground);
+    --color-rail-muted: var(--rail-muted);
+
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+}
+
+/*
+ * Every neutral carries a trace of the violet, so that greys, borders and the
+ * navigation rail belong together. The highlight marks "you are here" and
+ * nothing else.
+ */
+:root {
+    color-scheme: light;
+    --radius: 0.625rem;
+
+    --background: oklch(0.982 0.004 291.8);
+    --foreground: oklch(0.21 0.035 291.8);
+    --card: oklch(1 0 0);
+    --card-foreground: var(--foreground);
+    --popover: oklch(1 0 0);
+    --popover-foreground: var(--foreground);
+    --primary: oklch(0.36 0.17 291.8);
+    --primary-foreground: oklch(0.99 0.004 291.8);
+    --secondary: oklch(0.955 0.011 291.8);
+    --secondary-foreground: oklch(0.29 0.06 291.8);
+    --muted: oklch(0.962 0.008 291.8);
+    --muted-foreground: oklch(0.49 0.03 291.8);
+    --accent: oklch(0.945 0.018 291.8);
+    --accent-foreground: oklch(0.27 0.07 291.8);
+    --destructive: oklch(0.52 0.2 27);
+    --border: oklch(0.905 0.012 291.8);
+    --input: oklch(0.84 0.018 291.8);
+    --ring: oklch(0.55 0.16 291.8);
+    --highlight: oklch(0.82 0.15 84);
+    --rail: oklch(0.225 0.075 291.8);
+    --rail-foreground: oklch(0.96 0.01 291.8);
+    --rail-muted: oklch(0.78 0.04 291.8);
+}
+
+.dark {
+    color-scheme: dark;
+
+    --background: oklch(0.165 0.018 291.8);
+    --foreground: oklch(0.94 0.008 291.8);
+    --card: oklch(0.205 0.022 291.8);
+    --popover: oklch(0.235 0.025 291.8);
+    --primary: oklch(0.79 0.11 291.8);
+    --primary-foreground: oklch(0.2 0.06 291.8);
+    --secondary: oklch(0.285 0.03 291.8);
+    --secondary-foreground: oklch(0.94 0.008 291.8);
+    --muted: oklch(0.255 0.025 291.8);
+    --muted-foreground: oklch(0.73 0.022 291.8);
+    --accent: oklch(0.3 0.04 291.8);
+    --accent-foreground: oklch(0.96 0.008 291.8);
+    --destructive: oklch(0.74 0.15 22);
+    --border: oklch(0.32 0.025 291.8);
+    --input: oklch(0.4 0.03 291.8);
+    --ring: oklch(0.7 0.13 291.8);
+    --rail: oklch(0.13 0.03 291.8);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring;
+    }
+
+    body {
+        @apply bg-background font-sans text-foreground antialiased;
+        font-variant-numeric: tabular-nums;
+    }
+
+    a,
+    button,
+    summary {
+        @apply rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2;
+    }
+
+    button:not(:disabled),
+    summary,
+    label:has(input) {
+        cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}

@@ -1,0 +1,550 @@
+{
+    "navigation": {
+        "label": "Main navigation",
+        "open": "Open the menu",
+        "skip": "Skip to the content",
+        "dashboard": "Overview",
+        "clients": "Clients",
+        "websites": "Websites",
+        "services": "Services",
+        "requests": "Requests",
+        "tasks": "Tasks",
+        "reminders": "Reminders",
+        "notes": "Notes",
+        "invoices": "Invoices",
+        "documents": "Documents",
+        "settings": "Settings",
+        "auditLog": "Audit log",
+        "account": "My account"
+    },
+    "common": {
+        "save": "Save",
+        "saved": "Saved.",
+        "cancel": "Cancel",
+        "close": "Close",
+        "edit": "Edit",
+        "editItem": "Edit: {item}",
+        "delete": "Delete",
+        "deleteItem": "Delete: {item}",
+        "actions": "Actions",
+        "showAll": "Show all",
+        "loading": "Loading …",
+        "yes": "Yes",
+        "no": "No",
+        "nobody": "Nobody",
+        "noExpiry": "No expiry date",
+        "requiredFields": "Fields with an asterisk are required.",
+        "allClients": "All clients",
+        "allStatuses": "All statuses",
+        "allPriorities": "All priorities",
+        "visibleToClient": "Visible to the client"
+    },
+    "fields": {
+        "company_name": "Company",
+        "contact_name": "Contact person",
+        "vat_number": "VAT number",
+        "tax_office": "Tax office",
+        "email": "Email",
+        "phone": "Phone",
+        "billing_email": "Email for invoices",
+        "technical_email": "Email for technical matters",
+        "address": "Address",
+        "status": "Status",
+        "priority": "Priority",
+        "start_date": "Start date",
+        "next_action": "Next step",
+        "client_visible_notes": "Remarks the client can read",
+        "internal_notes": "Internal remarks",
+        "client": "Client",
+        "website": "Website",
+        "service": "Service",
+        "name": "Name",
+        "domain": "Domain",
+        "production_url": "Address of the live website",
+        "staging_url": "Address of the test website",
+        "cms": "CMS",
+        "wp_version": "WordPress version",
+        "woo_version": "WooCommerce version",
+        "theme": "Theme",
+        "php_version": "PHP version",
+        "hosting_provider": "Hosting provider",
+        "hosting_package": "Hosting package",
+        "server": "Server",
+        "server_ip": "IP address of the server",
+        "database_name": "Database",
+        "backup_provider": "Backups",
+        "cdn_provider": "CDN",
+        "ssl_provider": "SSL certificate",
+        "ssl_expires_at": "SSL certificate expires",
+        "smtp_provider": "Email delivery",
+        "analytics_id": "Analytics ID",
+        "search_console": "Search Console",
+        "cloudflare_enabled": "Cloudflare",
+        "service_type": "Service type",
+        "provider": "Provider",
+        "expiration_date": "Expires",
+        "billing_cycle": "Billing",
+        "price": "Price",
+        "client_price": "Price for the client",
+        "internal_cost": "Our cost",
+        "auto_renewal": "Renews automatically",
+        "hosting_server": "Server",
+        "hosting_ip": "IP address",
+        "hosting_storage": "Storage",
+        "domain_registrar": "Registrar",
+        "domain_dns_provider": "DNS provider",
+        "domain_nameservers": "Name servers",
+        "maintenance_plan": "Plan",
+        "maintenance_sla": "Response time (SLA)",
+        "maintenance_included_hours": "Included hours",
+        "maintenance_used_hours": "Used hours",
+        "license_type": "Licence",
+        "license_status": "Status of the licence",
+        "license_purchased_by": "Bought by",
+        "title": "Title",
+        "description": "Description",
+        "category": "Category",
+        "assigned_to": "Assigned to",
+        "due_date": "Due date",
+        "remind_at": "Date",
+        "created_by": "Opened by",
+        "created_at": "Date",
+        "url": "Page in question",
+        "type": "Type",
+        "file": "File",
+        "invoice_number": "Invoice number",
+        "issue_date": "Date of issue",
+        "subtotal": "Net amount",
+        "vat_amount": "VAT",
+        "total": "Total",
+        "pdf": "Invoice as PDF",
+        "performed_at": "Date",
+        "duration_minutes": "Minutes",
+        "contact_title": "Role at the company",
+        "locale": "Language",
+        "password": "Password",
+        "current_password": "Current password",
+        "new_password": "New password",
+        "password_confirmation": "Repeat the password"
+    },
+    "enums": {
+        "priority": {
+            "low": "Low",
+            "normal": "Normal",
+            "high": "High",
+            "urgent": "Urgent"
+        },
+        "clientStatus": {
+            "lead": "Lead",
+            "active": "Active",
+            "inactive": "Inactive",
+            "suspended": "Suspended",
+            "archived": "Archived"
+        },
+        "websiteStatus": {
+            "active": "Online",
+            "inactive": "Offline",
+            "maintenance": "Under maintenance"
+        },
+        "serviceStatus": {
+            "active": "Active",
+            "pending": "Pending",
+            "expired": "Expired",
+            "cancelled": "Cancelled"
+        },
+        "serviceCategory": {
+            "hosting": "Hosting",
+            "domain": "Domain",
+            "maintenance": "Maintenance",
+            "license": "Licence",
+            "other": "Other"
+        },
+        "billingCycle": {
+            "monthly": "Monthly",
+            "quarterly": "Quarterly",
+            "yearly": "Yearly",
+            "one_time": "Once"
+        },
+        "ticketStatus": {
+            "new": "New",
+            "open": "Open",
+            "in_progress": "In progress",
+            "waiting_client": "Waiting for the client’s answer",
+            "waiting_third_party": "Waiting for a third party",
+            "scheduled": "Scheduled",
+            "completed": "Completed",
+            "closed": "Closed",
+            "cancelled": "Cancelled"
+        },
+        "taskStatus": {
+            "todo": "To do",
+            "in_progress": "In progress",
+            "blocked": "Blocked",
+            "waiting": "Waiting",
+            "completed": "Completed",
+            "cancelled": "Cancelled"
+        },
+        "invoiceStatus": {
+            "draft": "Draft",
+            "sent": "Sent",
+            "paid": "Paid",
+            "unpaid": "Unpaid",
+            "overdue": "Overdue",
+            "cancelled": "Cancelled"
+        },
+        "documentType": {
+            "contract": "Contract",
+            "quote": "Quote",
+            "proposal": "Proposal",
+            "technical_report": "Technical report",
+            "agreement": "Agreement",
+            "hosting_document": "Hosting document",
+            "domain_document": "Domain document",
+            "maintenance_report": "Maintenance report",
+            "other": "Other"
+        },
+        "noteVisibility": {
+            "internal": "Internal",
+            "shared": "Visible to the client"
+        },
+        "contactTitle": {
+            "owner": "Owner",
+            "accountant": "Accounting",
+            "marketing": "Marketing",
+            "employee": "Staff",
+            "other": "Other"
+        },
+        "contactRight": {
+            "can_view_billing": "Sees prices and open amounts",
+            "can_view_invoices": "Sees invoices",
+            "can_view_requests": "Sees the requests of colleagues and tasks",
+            "can_view_documents": "Sees documents",
+            "can_create_requests": "Opens requests and answers them"
+        },
+        "maintenanceCheck": {
+            "backup_created": "Backup created",
+            "wp_updated": "WordPress updated",
+            "woo_updated": "WooCommerce updated",
+            "plugins_updated": "Plugins updated",
+            "theme_updated": "Theme updated",
+            "db_optimized": "Database optimised",
+            "security_scan": "Security scan",
+            "malware_scan": "Malware scan",
+            "broken_links_checked": "Broken links checked",
+            "forms_tested": "Forms tested",
+            "checkout_tested": "Checkout tested",
+            "cache_cleared": "Cache cleared",
+            "performance_checked": "Performance checked",
+            "ssl_checked": "SSL certificate checked",
+            "uptime_checked": "Uptime checked",
+            "other": "Other"
+        }
+    },
+    "account": {
+        "language": "Language",
+        "darkMode": "Dark appearance",
+        "lightMode": "Light appearance",
+        "signOut": "Sign out"
+    },
+    "auth": {
+        "signIn": "Sign in",
+        "remember": "Keep me signed in on this device",
+        "forgot": "Forgot your password?",
+        "forgotText": "Enter your email address. If it belongs to an account, we will send you a link for a new password.",
+        "sendLink": "Send the link",
+        "backToSignIn": "Back to the sign-in",
+        "welcome": "Welcome",
+        "welcomeText": "Choose a password to activate your account.",
+        "newPassword": "Choose a new password",
+        "newPasswordText": "You will be signed out on all your other devices.",
+        "savePassword": "Save the password",
+        "verify": "Confirm your email address",
+        "verifyText": "We have sent a link to {email}. Open it to continue.",
+        "verifySent": "A new link is on its way to you.",
+        "sendAgain": "Send the link again",
+        "correctEmail": "Correct the email address"
+    },
+    "errors": {
+        "toDashboard": "Back to the overview",
+        "403": {
+            "title": "This page is not open to you",
+            "text": "Your account does not have the permission for it. If you need it, please ask us."
+        },
+        "404": {
+            "title": "Page not found",
+            "text": "The address is wrong, or the record has been deleted."
+        },
+        "429": {
+            "title": "Too many attempts",
+            "text": "Please wait a minute and try again."
+        },
+        "500": {
+            "title": "Something went wrong",
+            "text": "The error has been recorded. Please try again in a few minutes."
+        }
+    },
+    "search": {
+        "label": "Search in clients, websites, services, requests and invoices",
+        "placeholder": "Search",
+        "empty": "Nothing found.",
+        "types": {
+            "client": "Client",
+            "website": "Website",
+            "ticket": "Request",
+            "service": "Service",
+            "invoice": "Invoice"
+        }
+    },
+    "notifications": {
+        "title": "Notifications",
+        "open": "Notifications | Notifications, {count} unread | Notifications, {count} unread",
+        "readAll": "Mark all as read",
+        "unread": "Unread",
+        "empty": "There are no notifications."
+    },
+    "pagination": {
+        "label": "Pages",
+        "position": "Page {page} of {pages}, {total} records",
+        "previous": "Previous page",
+        "next": "Next page"
+    },
+    "views": {
+        "label": "Views",
+        "requests": {
+            "open": "Open",
+            "unassigned": "Not assigned",
+            "waiting": "Waiting",
+            "completed": "Completed",
+            "closed": "Closed",
+            "all": "All"
+        },
+        "tasks": {
+            "open": "Open",
+            "mine": "Assigned to me",
+            "all": "All"
+        },
+        "reminders": {
+            "upcoming": "Upcoming",
+            "completed": "Completed",
+            "all": "All"
+        }
+    },
+    "files": {
+        "attachments": "Attachments",
+        "chosen": "Chosen files",
+        "download": "Download",
+        "downloadItem": "Download: {item}"
+    },
+    "activity": {
+        "title": "Activity",
+        "empty": "Nothing has happened yet.",
+        "system": "System"
+    },
+    "removal": {
+        "title": "Delete this record?",
+        "text": "“{item}” will no longer appear in the lists of the team.",
+        "alsoForClient": "Also delete it for the client. This cannot be undone."
+    },
+    "dashboard": {
+        "welcome": "Welcome, {name}",
+        "activeClients": "Active clients",
+        "openRequests": "Open requests",
+        "openTasks": "Open tasks",
+        "tasksDueToday": "Tasks due today",
+        "overdueTasks": "Overdue tasks",
+        "upcomingRenewals": "Renewals in 30 days",
+        "activeServices": "Active services",
+        "outstanding": "Open amount",
+        "nextRenewal": "Next renewal",
+        "noRenewal": "No renewal is coming up."
+    },
+    "clients": {
+        "new": "New client",
+        "edit": "Edit client",
+        "empty": "No clients found.",
+        "search": "Company, VAT number, email or domain",
+        "since": "Client since",
+        "overview": "Overview",
+        "details": "Details",
+        "remarks": "Remarks",
+        "tags": "Tags",
+        "addTag": "Add a tag",
+        "removeTag": "Remove the tag {tag}",
+        "archive": "Archive",
+        "archiveTitle": "Archive this client?",
+        "archiveText": "{client} stays in the system with the status “Archived”. The people of the client can still sign in.",
+        "removeTitle": "Delete this client?",
+        "removeText": "{client} disappears from the lists, and nobody at the client can sign in any more. Invoices and history are kept."
+    },
+    "contacts": {
+        "title": "Contacts",
+        "text": "People of the client who can sign in",
+        "new": "New contact",
+        "edit": "Edit contact",
+        "empty": "Nobody at this client can sign in yet.",
+        "invite": "Send the invitation",
+        "invitationHint": "The person receives an email with a link and chooses a password there.",
+        "inviteAgain": "Invite again",
+        "invitationSent": "Invitation sent",
+        "rights": "What this person may do",
+        "primary": "Main contact",
+        "accessOff": "No access",
+        "switchOff": "Switch access off",
+        "switchOn": "Switch access on",
+        "lastLogin": "Last sign-in: {time}",
+        "neverSignedIn": "Has not signed in yet"
+    },
+    "websites": {
+        "new": "New website",
+        "edit": "Edit website",
+        "empty": "No websites found.",
+        "search": "Domain, name or client",
+        "technical": "Technical details",
+        "about": "About this website",
+        "services": "{count} service | {count} services",
+        "openRequests": "{count} open request | {count} open requests",
+        "groups": {
+            "software": "Software",
+            "hosting": "Hosting",
+            "delivery": "Delivery and tracking"
+        }
+    },
+    "services": {
+        "new": "New service",
+        "edit": "Edit service",
+        "empty": "No services found.",
+        "search": "Name, client or domain",
+        "allCategories": "All categories",
+        "noWebsite": "No website",
+        "terms": "Terms",
+        "categoriesText": "What the client can ask for with this service",
+        "clientText": "Everything we look after for you, with the date of the next renewal.",
+        "purchasedBy": {
+            "us": "Our company",
+            "client": "The client"
+        }
+    },
+    "maintenance": {
+        "title": "Maintenance",
+        "new": "Record maintenance",
+        "empty": "No maintenance has been recorded yet.",
+        "checks": "Completed checks",
+        "minutes": "{minutes} minutes"
+    },
+    "requests": {
+        "new": "New request",
+        "newText": "Tell us what you need. You can follow the answer here and by email.",
+        "empty": "There are no requests here.",
+        "search": "Title or client",
+        "allCategories": "All categories",
+        "conversation": "Conversation",
+        "handling": "Handling",
+        "details": "Details",
+        "reply": "Your answer",
+        "send": "Send",
+        "internalNote": "Internal note",
+        "internalHint": "Internal note, the client does not see it",
+        "saveNote": "Save the note",
+        "team": "Our team",
+        "noWebsite": "No particular website",
+        "noService": "No particular service",
+        "serviceHint": "Some categories belong to a service.",
+        "descriptionHint": "What should happen, what happens instead, and since when.",
+        "urlHint": "If the request is about a page, copy its address here.",
+        "submit": "Send the request"
+    },
+    "tasks": {
+        "new": "New task",
+        "edit": "Edit task",
+        "empty": "There are no tasks here.",
+        "due": "Due {date}",
+        "noClient": "No client",
+        "statusOf": "Status of the task {task}",
+        "clientText": "What our team is working on for you."
+    },
+    "reminders": {
+        "new": "New reminder",
+        "empty": "There are no reminders here.",
+        "done": "Completed: {title}",
+        "staffOnly": "Reminders of the team are never shown to the client.",
+        "fromClient": "From the client",
+        "clientText": "Your own dates. Our team sees them as well."
+    },
+    "notes": {
+        "new": "New note",
+        "save": "Save the note",
+        "empty": "There are no notes yet.",
+        "fromClient": "From the client",
+        "clientText": "Notes you share with our team."
+    },
+    "invoices": {
+        "new": "New invoice",
+        "edit": "Edit invoice",
+        "empty": "No invoices found.",
+        "search": "Invoice number",
+        "pdf": "PDF",
+        "draftHint": "A draft is visible to the team only. The client is notified as soon as the status changes.",
+        "replacesPdf": "Replaces {file}"
+    },
+    "documents": {
+        "new": "New document",
+        "upload": "Upload",
+        "empty": "No documents found."
+    },
+    "settings": {
+        "title": "Services and request categories",
+        "text": "Every service type has its own categories. A client can choose them after picking a service of that type.",
+        "categories": "Request categories",
+        "noCategories": "No categories yet.",
+        "newCategory": "New category",
+        "newCategoryFor": "New category for {type}",
+        "editCategory": "Edit category",
+        "usedBy": "{count} service | {count} services",
+        "createsTask": "Create a task for every request",
+        "createsTaskHint": "The task appears in the list of the team at once.",
+        "active": "Clients can choose this category",
+        "activeHint": "Existing requests keep the category either way.",
+        "inactive": "Switched off",
+        "task": "Creates a task"
+    },
+    "auditLog": {
+        "text": "Changes to access, prices and invoices. Entries cannot be edited or deleted here.",
+        "empty": "Nothing has been recorded yet.",
+        "when": "Time",
+        "what": "Event",
+        "changes": "Changes",
+        "who": "Person",
+        "actions": {
+            "client_archived": "Client archived",
+            "client_removed": "Client deleted",
+            "contact_created": "Contact invited",
+            "contact_email_changed": "Email address of a contact changed",
+            "contact_rights_changed": "Rights of a contact changed",
+            "contact_access_changed": "Access of a contact changed",
+            "service_price_changed": "Price of a service changed",
+            "invoice_created": "Invoice created",
+            "invoice_changed": "Invoice changed",
+            "invoice_removed": "Invoice removed from the lists",
+            "invoice_deleted": "Invoice deleted",
+            "staff_created": "Team member added"
+        }
+    },
+    "profile": {
+        "details": "Name and email",
+        "emailHint": "A new address has to be confirmed through a link.",
+        "notVerified": "This address has not been confirmed yet. The link is in your mailbox.",
+        "password": "Password",
+        "passwordText": "A change signs you out on all your other devices.",
+        "changePassword": "Change the password",
+        "emails": "Emails",
+        "emailsText": "Notifications always appear in the portal. Choose the ones you also want by email.",
+        "topics": {
+            "ticket": "Requests",
+            "task": "Tasks",
+            "note": "Notes",
+            "invoice": "Invoices",
+            "document": "Documents",
+            "maintenance": "Maintenance"
+        }
+    }
+}

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.blade.php diff=html
+*.css diff=css
+*.md diff=markdown
+*.php diff=php
+
+# Written by "php artisan portal:typescript".
+/resources/js/generated/** linguist-generated
